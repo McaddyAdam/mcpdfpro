@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="icon" href="/images/mcpdf-pro-mark.svg" type="image/svg+xml">
+  <title>McPDF Pro | Redact PDF</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"/>
+  <link rel="stylesheet" href="/css/merger.css">
+  <style>
+    #pdf-container { position: relative; display: inline-block; cursor: crosshair; }
+    #pdf-canvas { display: block; }
+    .redact-zone { position: absolute; background: rgba(0,0,0,0.6); border: 2px solid red; cursor: pointer; }
+    #zone-list li { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <%- include('includes/nav.ejs') %>
+  <div class="container main-container" style="width:95%;">
+    <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Redact PDF</h1>
+    <h5 class="text-center mt-3 font-weight-bold heading-main">Draw black boxes over sensitive content</h5>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-md-6 text-center">
+        <% if (typeof error !== 'undefined') { %>
+          <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+        <div class="custom-file-upload custom-file-upload-color-1 mb-3">
+          <%- include('includes/_upload-icon.ejs') %>
+          <label for="pdfInput">Choose PDF File</label>
+          <input type="file" id="pdfInput" accept=".pdf" class="form-control-file">
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-3" id="editor-area" style="display:none;">
+      <div class="col-md-8">
+        <p class="text-muted">Click and drag on the PDF to draw redaction zones. Click a zone to remove it.</p>
+        <div id="pdf-container">
+          <canvas id="pdf-canvas"></canvas>
+        </div>
+        <div class="mt-2">
+          <button id="prev-page" class="btn btn-secondary btn-sm mr-2">Previous</button>
+          <span>Page <span id="cur-page">1</span> of <span id="total-pages">1</span></span>
+          <button id="next-page" class="btn btn-secondary btn-sm ml-2">Next</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5>Redaction Zones</h5>
+        <ul id="zone-list" class="list-group mb-3"></ul>
+        <button id="apply-redact" class="btn btn-danger btn-block">Apply Redactions & Download</button>
+      </div>
+    </div>
+
+    <form id="redact-form" method="POST" action="/redact-pdf" enctype="multipart/form-data" style="display:none;">
+      <input type="hidden" name="zones" id="zones-input">
+      <input type="file" name="pdfFile" id="hidden-pdf-input">
+    </form>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    let pdfDoc = null, currentPage = 1, scale = 1.5;
+    let zones = [], drawing = false, startX, startY, currentRect = null;
+    let pdfFileBuffer = null;
+
+    const canvas = document.getElementById('pdf-canvas');
+    const container = document.getElementById('pdf-container');
+    const ctx = canvas.getContext('2d');
+
+    document.getElementById('pdfInput').addEventListener('change', async function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      pdfFileBuffer = file;
+      const arrayBuffer = await file.arrayBuffer();
+      pdfDoc = await pdfjsLib.getDocument(arrayBuffer).promise;
+      document.getElementById('total-pages').textContent = pdfDoc.numPages;
+      document.getElementById('editor-area').style.display = 'flex';
+      renderPage(1);
+    });
+
+    async function renderPage(num) {
+      currentPage = num;
+      document.getElementById('cur-page').textContent = num;
+      const page = await pdfDoc.getPage(num);
+      const viewport = page.getViewport({ scale });
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      renderZones();
+    }
+
+    function renderZones() {
+      container.querySelectorAll('.redact-zone').forEach(el => el.remove());
+      zones.filter(z => z.page === currentPage).forEach((z, i) => {
+        const div = document.createElement('div');
+        div.className = 'redact-zone';
+        div.style.left = z.x * scale + 'px';
+        div.style.top = z.y * scale + 'px';
+        div.style.width = z.width * scale + 'px';
+        div.style.height = z.height * scale + 'px';
+        div.title = 'Click to remove';
+        div.addEventListener('click', () => {
+          zones = zones.filter(zz => !(zz.page === z.page && zz.x === z.x && zz.y === z.y));
+          renderZones(); updateZoneList();
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function updateZoneList() {
+      const list = document.getElementById('zone-list');
+      list.innerHTML = zones.map((z, i) => `<li class="list-group-item">Page ${z.page}: (${Math.round(z.x)}, ${Math.round(z.y)}) ${Math.round(z.width)}×${Math.round(z.height)}</li>`).join('');
+    }
+
+    canvas.addEventListener('mousedown', e => {
+      const rect = canvas.getBoundingClientRect();
+      startX = e.clientX - rect.left;
+      startY = e.clientY - rect.top;
+      drawing = true;
+      currentRect = document.createElement('div');
+      currentRect.className = 'redact-zone';
+      currentRect.style.left = startX + 'px';
+      currentRect.style.top = startY + 'px';
+      container.appendChild(currentRect);
+    });
+
+    canvas.addEventListener('mousemove', e => {
+      if (!drawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      currentRect.style.width = Math.abs(x - startX) + 'px';
+      currentRect.style.height = Math.abs(y - startY) + 'px';
+      currentRect.style.left = Math.min(x, startX) + 'px';
+      currentRect.style.top = Math.min(y, startY) + 'px';
+    });
+
+    canvas.addEventListener('mouseup', e => {
+      if (!drawing) return;
+      drawing = false;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      const w = Math.abs(x - startX), h = Math.abs(y - startY);
+      if (w > 5 && h > 5) {
+        zones.push({ page: currentPage, x: Math.min(x, startX) / scale, y: Math.min(y, startY) / scale, width: w / scale, height: h / scale });
+        updateZoneList();
+      }
+      renderZones();
+    });
+
+    document.getElementById('prev-page').addEventListener('click', () => { if (currentPage > 1) renderPage(currentPage - 1); });
+    document.getElementById('next-page').addEventListener('click', () => { if (currentPage < pdfDoc.numPages) renderPage(currentPage + 1); });
+
+    document.getElementById('apply-redact').addEventListener('click', () => {
+      if (!pdfFileBuffer || zones.length === 0) return alert('Please load a PDF and draw at least one redaction zone.');
+      const dt = new DataTransfer();
+      dt.items.add(pdfFileBuffer);
+      document.getElementById('hidden-pdf-input').files = dt.files;
+      document.getElementById('zones-input').value = JSON.stringify(zones);
+      document.getElementById('redact-form').submit();
+    });
+  </script>
+</body>
+</html>
