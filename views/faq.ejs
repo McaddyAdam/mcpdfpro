@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/mcpdf-pro-mark.svg" type="image/svg+xml">
+  <title>FAQ | McPDF Pro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/nav-style.css">
+  <link rel="stylesheet" href="/css/hero-styles.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <%- include('includes/nav.ejs') %>
+
+  <section class="faq-hero">
+    <div class="container text-center">
+      <p class="section-label-white">Help Center</p>
+      <h1 class="faq-hero-title">Frequently Asked Questions</h1>
+      <p class="faq-hero-sub">Everything you need to know about McPDF Pro. Can't find an answer? <a href="/contact">Contact us.</a></p>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mb-5">
+          <div class="faq-nav sticky-top" style="top:100px;">
+            <p class="faq-nav-label">Jump to Section</p>
+            <a href="#general" class="faq-nav-link active">General</a>
+            <a href="#pricing" class="faq-nav-link">Pricing & Plans</a>
+            <a href="#tools" class="faq-nav-link">Tools & Features</a>
+            <a href="#security" class="faq-nav-link">Security & Privacy</a>
+            <a href="#account" class="faq-nav-link">Account & Billing</a>
+          </div>
+        </div>
+        <div class="col-lg-9">
+
+          <!-- General -->
+          <div class="faq-group" id="general">
+            <h2 class="faq-group-title">General</h2>
+            <div class="faq-accordion" id="acc-general">
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="g1">
+                  What is McPDF Pro?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="g1">
+                  <p>McPDF Pro is a browser-based PDF toolkit built by Mcaddy Tech Solutions. It gives you 40+ tools to edit, convert, merge, split, sign, protect, and manage PDF documents — all without installing any software.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="g2">
+                  Do I need to install anything?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="g2">
+                  <p>No. McPDF Pro runs entirely in your browser. It works on any device — desktop, tablet, or mobile — with no downloads or plugins required.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="g3">
+                  Which browsers are supported?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="g3">
+                  <p>McPDF Pro works best on the latest versions of Chrome, Firefox, Edge, and Safari. We recommend keeping your browser up to date for the best experience.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="g4">
+                  Is McPDF Pro available on mobile?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="g4">
+                  <p>Yes. The interface is fully responsive and works on Android and iOS browsers. A dedicated mobile app is on our roadmap for 2026.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Pricing -->
+          <div class="faq-group" id="pricing">
+            <h2 class="faq-group-title">Pricing & Plans</h2>
+            <div class="faq-accordion" id="acc-pricing">
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="p1">
+                  What does the Free plan include?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="p1">
+                  <p>The Free plan gives you access to core tools including merging up to 3 PDFs, splitting (up to 10 pages), rotating, deleting pages, and converting to JPG/PNG. You get 5 conversions per day with a 10 MB file size limit.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="p2">
+                  What extra features does Pro ($5/month) unlock?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="p2">
+                  <p>Pro removes daily limits, raises the file size cap to 50 MB, and unlocks Watermark, eSign, Protect/Unlock PDF, PDF to Word/Excel/PPT conversions, and priority processing.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="p3">
+                  What does Business ($10/month) add on top of Pro?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="p3">
+                  <p>Business includes everything in Pro plus: unlimited conversions, 200 MB file size limit, Redact & Repair PDF, advanced compression, HTML/TIFF/Text to PDF, a 5-seat team workspace, API access, dedicated support, and custom branding on exports.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="p4">
+                  Is there an annual discount?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="p4">
+                  <p>Yes! Paying annually saves you 20%. Pro drops to $4/month and Business to $8/month when billed yearly. You can toggle between monthly and annual on the <a href="/pricing">Pricing page</a>.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="p7">
+                  Do I need to pay up front for the Pro or Business trial?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="p7">
+                  <p>No. Pro and Business both start with a 7-day trial. You get full access to premium tools immediately, and payment only begins if you keep the plan after the trial ends.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="p5">
+                  Can I cancel my subscription at any time?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="p5">
+                  <p>Absolutely. You can cancel your Pro or Business subscription at any time from your account settings. You'll retain access until the end of your current billing period.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="p6">
+                  Do you offer refunds?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="p6">
+                  <p>We offer a 7-day money-back guarantee on all paid plans. If you're not satisfied, contact us within 7 days of your first payment and we'll issue a full refund — no questions asked.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="faq-group" id="tools">
+            <h2 class="faq-group-title">Tools & Features</h2>
+            <div class="faq-accordion" id="acc-tools">
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="t1">
+                  How many PDF tools does McPDF Pro offer?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="t1">
+                  <p>McPDF Pro currently offers 40+ tools covering editing, conversion, security, and document management. We're continuously adding new tools based on user feedback.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="t2">
+                  Can I convert PDF to Word, Excel, or PowerPoint?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="t2">
+                  <p>Yes. PDF to Word, Excel, and PowerPoint conversions are available on the Pro and Business plans. The Free plan supports image exports (JPG, PNG) only.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="t3">
+                  Does the eSign tool create legally binding signatures?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="t3">
+                  <p>Our eSign tool lets you draw, type, or upload a signature and embed it into your PDF. For legally binding e-signatures under regulations like eIDAS or ESIGN Act, we recommend consulting a legal professional about your specific jurisdiction's requirements.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="t4">
+                  What file formats can I convert to PDF?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="t4">
+                  <p>You can convert Word (.docx), Excel (.xlsx), PowerPoint (.pptx), JPG, PNG, HTML, TIFF, and plain text files to PDF. Most of these are available on Pro and Business plans.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="t5">
+                  Is there an API for developers?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="t5">
+                  <p>API access is available on the Business plan. It allows you to integrate McPDF Pro's processing capabilities directly into your own applications and workflows. Documentation is available after sign-up.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="faq-group" id="security">
+            <h2 class="faq-group-title">Security & Privacy</h2>
+            <div class="faq-accordion" id="acc-security">
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="s1">
+                  Are my uploaded files secure?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="s1">
+                  <p>Yes. All file transfers use HTTPS encryption. Uploaded files are processed in isolated sessions and automatically deleted from our servers after processing is complete. We never share your files with third parties.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="s2">
+                  How long are my files stored on your servers?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="s2">
+                  <p>Files are deleted immediately after your download session ends, or within 1 hour at most. We do not retain copies of your documents.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="s3">
+                  Do you sell or share my data?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="s3">
+                  <p>Never. We do not sell, rent, or share your personal data or document contents with any third parties. Your privacy is a core principle at Mcaddy Tech Solutions.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="s4">
+                  Can I use McPDF Pro for confidential business documents?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="s4">
+                  <p>Yes. Our encryption and auto-delete policies make McPDF Pro suitable for handling sensitive business documents. For enterprise-level compliance requirements, please contact us to discuss your specific needs.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Account -->
+          <div class="faq-group" id="account">
+            <h2 class="faq-group-title">Account & Billing</h2>
+            <div class="faq-accordion" id="acc-account">
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="a1">
+                  Do I need an account to use McPDF Pro?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="a1">
+                  <p>Free plan tools can be used without an account. However, creating a free account lets you track your usage, save preferences, and upgrade to Pro or Business at any time.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="a2">
+                  What payment methods do you accept?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="a2">
+                  <p>We accept all major credit and debit cards (Visa, Mastercard, American Express) as well as PayPal. All payments are processed securely through Stripe.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="a3">
+                  How do I upgrade or downgrade my plan?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="a3">
+                  <p>You can change your plan at any time from your account dashboard. Upgrades take effect immediately. Downgrades take effect at the start of your next billing cycle.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="a4">
+                  I forgot my password. How do I reset it?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="a4">
+                  <p>Click "Forgot Password" on the login page and enter your email address. You'll receive a password reset link within a few minutes. Check your spam folder if you don't see it.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" data-target="a5">
+                  How do I contact support?
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer" id="a5">
+                  <p>You can reach us through the <a href="/contact">Contact page</a>. Business plan subscribers receive dedicated support with faster response times. We typically respond within 24 hours on business days.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="faq-cta">
+    <div class="container text-center">
+      <h2>Ready to get started?</h2>
+      <p>Join McPDF Pro today — free forever, upgrade when you're ready.</p>
+      <a href="/signup" class="btn-plan btn-plan-primary" style="display:inline-block;">Create Free Account</a>
+    </div>
+  </section>
+
+  <%- include('includes/footer.ejs') %>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const targetId = this.dataset.target;
+        const answer = document.getElementById(targetId);
+        const isOpen = answer.classList.contains('open');
+        // close all in same group
+        const group = this.closest('.faq-accordion');
+        group.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+        group.querySelectorAll('.faq-question').forEach(b => b.classList.remove('open'));
+        if (!isOpen) {
+          answer.classList.add('open');
+          this.classList.add('open');
+        }
+      });
+    });
+    // nav highlight on scroll
+    const sections = document.querySelectorAll('.faq-group');
+    const navLinks = document.querySelectorAll('.faq-nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) current = s.id; });
+      navLinks.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>

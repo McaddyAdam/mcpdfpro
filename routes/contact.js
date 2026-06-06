@@ -2,6 +2,8 @@ const express = require('express');
 const fs = require('fs/promises');
 const path = require('path');
 const { randomUUID } = require('crypto');
+const { emailQueue } = require('../jobs/queues');
+const webhookService = require('../services/webhookService');
 
 const router = express.Router();
 
@@ -97,13 +99,25 @@ router.post('/contact', async (req, res) => {
 
   const requestId = `REQ-${randomUUID().slice(0, 8).toUpperCase()}`;
 
+  const payload = {
+    id: requestId,
+    createdAt: new Date().toISOString(),
+    source: 'website-contact-form',
+    ...form,
+  };
+
   try {
-    await saveRequest({
-      id: requestId,
-      createdAt: new Date().toISOString(),
-      source: 'website-contact-form',
-      ...form,
-    });
+    await saveRequest(payload);
+
+    // Send email notification (async - don't wait)
+    emailQueue.add('contact-notification', {
+      type: 'contact-form',
+      data: payload
+    }).catch(err => console.error('Email queue error:', err));
+
+    // Trigger webhook if configured
+    webhookService.send('system', 'contact.submitted', payload)
+      .catch(err => console.error('Webhook error:', err));
 
     return res.redirect(`/contact?submitted=1&requestId=${encodeURIComponent(requestId)}`);
   } catch (error) {

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/mcpdf-pro-mark.svg" type="image/svg+xml">
+  <title>Sign Up | McPDF Pro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/nav-style.css">
+  <link rel="stylesheet" href="/css/hero-styles.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="signup-body">
+  <%- include('includes/nav.ejs') %>
+
+  <section class="signup-section">
+    <div class="signup-split">
+
+      <!-- Left panel -->
+      <div class="signup-left">
+        <div class="signup-left-inner">
+          <a href="/" class="signup-back"><i class="fas fa-arrow-left"></i> Back to McPDF Pro</a>
+          <div class="signup-brand">
+            <img src="/images/mcpdf-pro-mark.svg" width="52" height="52" alt="McPDF Pro">
+            <span>McPDF Pro</span>
+          </div>
+          <h1 class="signup-title">Create your account</h1>
+          <p class="signup-sub">Choose a plan, sign up, and get a full 7-day trial for Pro or Business before payment begins.</p>
+
+          <!-- Plan selector -->
+          <div class="plan-selector">
+            <label class="plan-option" id="opt-free">
+              <input type="radio" name="plan-display" value="free" checked>
+              <div class="plan-option-inner">
+                <div class="plan-option-top">
+                  <span class="plan-option-name">Free</span>
+                  <span class="plan-option-price">$0/mo</span>
+                </div>
+                <p>5 conversions/day · 10 MB limit</p>
+              </div>
+            </label>
+            <label class="plan-option" id="opt-pro">
+              <input type="radio" name="plan-display" value="pro">
+              <div class="plan-option-inner">
+                <div class="plan-option-top">
+                  <span class="plan-option-name">Pro</span>
+                  <span class="plan-option-price">$5/mo</span>
+                </div>
+                <p>50 conversions/day · 50 MB limit · 7-day premium trial</p>
+              </div>
+            </label>
+            <label class="plan-option" id="opt-business">
+              <input type="radio" name="plan-display" value="business">
+              <div class="plan-option-inner">
+                <div class="plan-option-top">
+                  <span class="plan-option-name">Business</span>
+                  <span class="plan-option-price">$10/mo</span>
+                </div>
+                <p>Unlimited · 200 MB · Team workspace · 7-day premium trial</p>
+              </div>
+            </label>
+          </div>
+
+        <div id="auth-error" class="alert alert-danger" role="alert" style="display:none"></div>
+        <form class="signup-form" id="signup-form" action="/signup" method="POST" novalidate>
+            <input type="hidden" name="plan" id="plan-input" value="free">
+
+
+
+
+            <div class="form-row">
+              <div class="form-group col-sm-6">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" class="signup-input" placeholder="Adam" required>
+              </div>
+              <div class="form-group col-sm-6">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" class="signup-input" placeholder="Mcaddy" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" class="signup-input" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="password" name="password" class="signup-input" placeholder="Min. 8 characters" required minlength="8">
+                <button type="button" class="toggle-pw" tabindex="-1" aria-label="Toggle password visibility">
+                  <i class="fas fa-eye" id="pw-icon"></i>
+                </button>
+              </div>
+              <div class="pw-strength" id="pw-strength"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="confirmPassword" name="confirmPassword" class="signup-input" placeholder="Repeat password" required>
+              </div>
+            </div>
+
+            <div class="form-group form-check signup-terms">
+              <input type="checkbox" class="form-check-input" id="terms" required>
+              <label class="form-check-label" for="terms">
+                I agree to the <a href="/contact">Terms of Service</a> and <a href="/contact">Privacy Policy</a>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-signup" id="submit-btn">
+              <span id="btn-text">Create Account</span>
+              <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+          </form>
+
+          <p class="signin-link">Already have an account? <a href="/login">Sign in</a></p>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="signup-right">
+        <div class="signup-right-inner">
+          <div class="signup-testimonial">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"McPDF Pro cut our document processing time in half. The Business plan's team workspace is a game changer for our remote team."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">MT</div>
+              <div>
+                <strong>Marketing Team</strong>
+                <span>Mcaddy Tech Solutions Client</span>
+              </div>
+            </div>
+          </div>
+          <div class="signup-perks">
+            <div class="perk-item"><i class="fas fa-check-circle"></i> No credit card for Free plan</div>
+            <div class="perk-item"><i class="fas fa-check-circle"></i> Full 7-day trial for Pro and Business</div>
+            <div class="perk-item"><i class="fas fa-check-circle"></i> Cancel anytime</div>
+            <div class="perk-item"><i class="fas fa-check-circle"></i> 7-day money-back guarantee</div>
+            <div class="perk-item"><i class="fas fa-check-circle"></i> Files deleted after processing</div>
+            <div class="perk-item"><i class="fas fa-check-circle"></i> 40+ professional PDF tools</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script type="module" src="/js/firebase-auth.js"></script>
+  <script>
+    // Sync plan radio to hidden input
+
+    document.querySelectorAll('input[name="plan-display"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        document.getElementById('plan-input').value = this.value;
+        document.querySelectorAll('.plan-option').forEach(o => o.classList.remove('selected'));
+        this.closest('.plan-option').classList.add('selected');
+        const labels = { free: 'Create Free Account', pro: 'Start Pro — $5/mo', business: 'Start Business — $10/mo' };
+        document.getElementById('btn-text').textContent = labels[this.value];
+      });
+    });
+    document.querySelector('input[name="plan-display"][value="free"]').closest('.plan-option').classList.add('selected');
+
+    // Pre-select plan from URL param
+    const urlPlan = new URLSearchParams(window.location.search).get('plan');
+    if (urlPlan) {
+      const r = document.querySelector('input[name="plan-display"][value="' + urlPlan + '"]');
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
+    }
+
+    // Password toggle
+    document.querySelector('.toggle-pw').addEventListener('click', function () {
+      const pw = document.getElementById('password');
+      const icon = document.getElementById('pw-icon');
+      if (pw.type === 'password') { pw.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); }
+      else { pw.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); }
+    });
+
+    // Password strength
+    document.getElementById('password').addEventListener('input', function () {
+      const v = this.value;
+      const bar = document.getElementById('pw-strength');
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+      const colors = ['', '#e74c3c', '#f39c12', '#2ecc71', '#27ae60'];
+      bar.textContent = v.length ? labels[score] : '';
+      bar.style.color = colors[score];
+    });
+
+    // Client-side validation
+
+  </script>
+</body>
+</html>

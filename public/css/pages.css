@@ -1,0 +1,174 @@
+/* Pages-specific styles: pricing, faq, signup, login */
+
+:root {
+  --primary: #173d78;
+  --primary-strong: #2b67bd;
+  --primary-dark: #0b1830;
+  --surface: #ffffff;
+  --surface-alt: #f6f9ff;
+  --text: #161d2e;
+  --muted: #6b7a99;
+  --border: #e6ebf5;
+}
+
+/* Nav sign-up button */
+.nav-signup-btn {
+  background: var(--primary);
+  color: #fff !important;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-signup-btn:hover { opacity: 0.95; }
+
+/* Pricing page */
+.pricing-hero {
+  padding: 80px 0 40px;
+  background: linear-gradient(180deg, rgba(11,97,134,0.95) 0%, rgba(8,17,32,0.95) 100%), url('/images/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.pricing-hero .section-label-white,
+.pricing-hero-title,
+.pricing-hero-sub,
+.pricing-trial-note { margin-bottom: 16px; }
+.pricing-hero-title { font-size: 3rem; line-height: 1.05; letter-spacing: -0.03em; }
+.pricing-hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.82); max-width: 700px; margin-left: auto; margin-right: auto; }
+.pricing-trial-note { font-size: 1rem; color: rgba(255,255,255,0.78); max-width: 680px; margin-left: auto; margin-right: auto; }
+.pricing-toggle { display:flex; align-items:center; justify-content:center; margin-top: 32px; }
+.pricing-toggle .toggle-label { color: rgba(255,255,255,0.75); font-weight: 600; cursor: pointer; }
+.pricing-toggle .toggle-label.active { color: #fff; }
+.switch { position: relative; display: inline-block; width: 56px; height: 30px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider-round { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #d8dbe3; border-radius: 34px; transition: 0.3s; }
+.slider-round:before { position: absolute; content: ""; height: 24px; width: 24px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: 0.3s; }
+input:checked + .slider-round { background-color: var(--primary); }
+input:checked + .slider-round:before { transform: translateX(26px); }
+.save-badge { display: inline-flex; align-items:center; margin-left: 8px; padding: 4px 10px; background: rgba(255,255,255,0.12); border-radius: 999px; font-size: 0.85rem; }
+
+.pricing-cards-section { padding: 60px 0 24px; }
+.pricing-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 30px; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.pricing-card:hover { transform: translateY(-6px); box-shadow: 0 22px 60px rgba(9,30,66,0.12); }
+.pricing-card-featured { border-color: rgba(11,97,134,0.25); box-shadow: 0 22px 70px rgba(11,97,134,0.12); }
+.popular-ribbon { position: absolute; top: 18px; right: 18px; background: var(--primary); color: #fff; padding: 8px 12px; font-size: 0.85rem; border-radius: 999px; letter-spacing: 0.01em; }
+.plan-badge { display: inline-flex; align-items:center; justify-content:center; width:100px; height:34px; border-radius: 999px; font-weight: 700; margin-bottom: 20px; }
+.free-badge { background: rgba(11,97,134,0.08); color: var(--primary); }
+.pro-badge { background: rgba(11,97,134,0.12); color: var(--primary); }
+.business-badge { background: rgba(9,31,53,0.08); color: var(--text); }
+.plan-price { display:flex; align-items: flex-end; gap: 6px; margin-bottom: 14px; }
+.price-amount { font-size: 3rem; font-weight: 800; color: var(--text); }
+.price-period { color: var(--muted); font-size: 0.95rem; }
+.plan-tagline { margin-bottom: 24px; color: var(--muted); }
+.plan-trial-note { margin: 14px 0 16px; color: var(--primary); font-size: 0.95rem; font-weight: 700; }
+.btn-plan { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 14px 18px; border-radius: 10px; font-weight: 700; transition: 0.25s ease; }
+.btn-plan-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-plan-primary { background: var(--primary); color: #fff; border: none; }
+.btn-plan-dark { background: var(--primary-dark); color: #fff; border: none; }
+.plan-features { list-style: none; padding: 0; margin: 24px 0 0; }
+.plan-features li { display: flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--muted); border-bottom: 1px solid rgba(230,235,245,0.9); }
+.plan-features li:last-child { border-bottom: none; }
+.plan-features li.disabled { opacity: 0.55; }
+.plan-features i { width: 18px; text-align: center; }
+
+.comparison-section { padding: 60px 0 80px; }
+.section-header { text-align: center; margin-bottom: 32px; }
+.section-label { display: inline-block; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 10px; }
+.section-title { font-size: 2.4rem; color: var(--text); margin-bottom: 10px; }
+.comparison-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
+.comparison-table th, .comparison-table td { padding: 18px 16px; border-bottom: 1px solid var(--border); }
+.comparison-table thead th { background: var(--surface-alt); color: var(--text); font-weight: 700; }
+.comparison-table tbody tr:hover { background: #fbfdff; }
+.highlight-col { color: var(--primary); }
+.comparison-table td i { font-size: 0.95rem; }
+
+.pricing-faq-teaser { padding: 50px 0 80px; background: #f8fbff; }
+.pricing-faq-teaser h2 { font-size: 2rem; margin-bottom: 8px; }
+.pricing-faq-teaser p { color: var(--muted); margin-bottom: 24px; }
+
+/* FAQ page */
+.faq-hero { padding: 70px 0 40px; background: linear-gradient(180deg, rgba(11,97,134,0.95) 0%, rgba(8,17,32,0.95) 100%); color: #fff; }
+.faq-hero-title { font-size: 2.8rem; margin-bottom: 14px; }
+.faq-hero-sub { color: rgba(255,255,255,0.85); max-width: 680px; margin: auto; }
+.faq-section { padding: 60px 0; }
+.faq-nav { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+.faq-nav-label { display: block; margin-bottom: 18px; font-weight: 700; color: var(--text); }
+.faq-nav-link { display: block; margin-bottom: 12px; color: var(--muted); text-decoration: none; padding: 10px 12px; border-radius: 10px; transition: 0.2s; }
+.faq-nav-link:hover,
+.faq-nav-link.active { background: rgba(11,97,134,0.08); color: var(--primary); }
+.faq-group { margin-bottom: 42px; }
+.faq-group-title { margin-bottom: 24px; font-size: 2rem; font-weight: 700; color: var(--text); }
+.faq-item { margin-bottom: 16px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+.faq-question { width: 100%; display:flex; align-items:center; justify-content:space-between; padding: 18px 20px; background: #f8fbff; border: none; font-size: 1rem; font-weight: 700; color: var(--text); cursor: pointer; }
+.faq-question i { transition: transform 0.25s ease; }
+.faq-question.open i { transform: rotate(180deg); }
+.faq-answer { display: none; padding: 18px 20px 22px; color: var(--muted); line-height: 1.7; }
+.faq-answer.open { display: block; }
+.faq-cta { padding: 50px 0 70px; }
+.faq-cta h2 { margin-bottom: 10px; }
+.faq-cta p { color: var(--muted); margin-bottom: 22px; }
+
+/* Shared form and login styles */
+.login-shell { display:flex; padding: 70px 0; justify-content:center; }
+.login-shell .card { border-radius: 20px; box-shadow: 0 20px 50px rgba(15, 42, 78, 0.08); }
+.login-shell .form-control { border-radius: 12px; }
+
+@media (max-width: 900px) {
+  .faq-shell { flex-direction:column; }
+  .faq-sidebar { position:static; width:100%; }
+  .signup-shell { flex-direction:column; }
+  .signup-right { width:100%; }
+  .pricing-cards-section .row { display:block; }
+  .pricing-cards-section .col-lg-4 { max-width:100%; }
+}
+
+.nav-signup-btn:hover { opacity: 0.95; }
+
+/* Pricing cards */
+.pricing-shell { padding: 40px 0; }
+.pricing-grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+.price-card { background:#fff; border:1px solid #e6e9ef; border-radius:10px; padding:24px; width:280px; box-shadow:0 6px 18px rgba(8,17,32,0.06); }
+.price-card.popular { border:2px solid var(--primary); transform:scale(1.02); }
+.price-tier { font-size:22px; font-weight:700; margin:8px 0; }
+.price-value { font-size:28px; font-weight:800; margin:6px 0; }
+.billing-toggle { text-align:center; margin:16px 0; }
+.billing-toggle .pill { display:inline-block; padding:8px 14px; border-radius:20px; cursor:pointer; border:1px solid #d8dbe3; margin:0 6px; }
+.billing-toggle .pill.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+/* Comparison table */
+.compare-table { width:100%; border-collapse:collapse; margin-top:28px; }
+.compare-table th, .compare-table td { padding:12px 10px; border-bottom:1px solid #eef0f4; }
+.compare-table th { text-align:left; background: #f7f9fc; }
+.compare-feature { width:50%; }
+
+/* FAQ */
+.faq-shell { padding:36px 0; display:flex; gap:24px; }
+.faq-sidebar { width:220px; position:sticky; top:90px; }
+.faq-content { flex:1; }
+.accordion-item { border:1px solid #eef0f4; border-radius:8px; margin-bottom:10px; overflow:hidden; }
+.accordion-title { padding:14px 16px; cursor:pointer; background:#fff; }
+.accordion-body { padding:14px 16px; display:none; background:#fafbff; }
+.accordion-item.open .accordion-body { display:block; }
+
+/* Signup split layout */
+.signup-shell { display:flex; min-height:520px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 8px 30px rgba(8,17,32,0.06); }
+.signup-left { flex:1; padding:32px; }
+.signup-right { width:420px; background:linear-gradient(180deg,#081120 0%,#0b2b3d 100%); color:#fff; padding:28px; display:flex; flex-direction:column; justify-content:center; }
+.plan-selector { display:flex; gap:10px; margin:12px 0 20px; }
+.plan-option { padding:10px 14px; border-radius:8px; border:1px solid #e6e9ef; cursor:pointer; }
+.plan-option.selected { border-color:var(--primary); background:#f0fbff; }
+.password-strength { height:8px; border-radius:4px; background:#eef0f4; margin-top:8px; }
+.password-strength .bar { height:100%; width:0%; background:#e74c3c; border-radius:4px; }
+
+/* Login */
+.login-shell { display:flex; gap:24px; align-items:center; justify-content:center; padding:40px 0; }
+
+@media (max-width: 900px) {
+  .faq-shell { flex-direction:column; }
+  .faq-sidebar { position:static; width:100%; }
+  .signup-shell { flex-direction:column; }
+  .signup-right { width:100%; }
+  .pricing-grid { flex-direction:column; }
+}

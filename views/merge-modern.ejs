@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Merge multiple PDF files into one document online - Fast, secure, and free">
+  <title>Merge PDF Files | McPDF Pro</title>
+  <link rel="icon" href="/images/mcpdf-pro-mark.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/modern-redesign.css">
+  <style>
+    .tool-page-hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      padding: 50px 24px;
+      text-align: center;
+      color: white;
+    }
+    .tool-page-hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .tool-page-hero p {
+      font-size: 17px;
+      opacity: 0.9;
+    }
+    .tool-main {
+      max-width: 900px;
+      margin: -40px auto 60px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+    .tool-upload-box {
+      background: white;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 40px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .tool-upload-box:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .tool-upload-box i {
+      font-size: 48px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .tool-upload-box h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .tool-upload-box p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+    .tool-upload-input {
+      display: none;
+    }
+    .tool-info-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+    .tool-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .tool-info-card {
+      background: var(--bg-alt);
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .tool-info-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tool-info-card h3 i {
+      color: var(--primary);
+    }
+    .tool-info-card p {
+      color: var(--text-light);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .how-to-section {
+      background: var(--bg-alt);
+      padding: 60px 24px;
+    }
+    .how-to-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .how-to-steps {
+      margin-top: 30px;
+    }
+    .how-to-step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .step-content h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step-content p {
+      color: var(--text-light);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="modern-header">
+    <nav class="modern-nav">
+      <a href="/" class="modern-logo">
+        <img src="/images/mcpdf-pro-mark.svg" alt="McPDF Pro">
+        <span class="modern-logo-text">McPDF Pro</span>
+      </a>
+      <div class="modern-nav-links">
+        <a href="/pricing" class="modern-nav-link">Pricing</a>
+        <a href="/contact" class="modern-nav-link">Contact</a>
+        <a href="/login" class="modern-btn">Sign In</a>
+        <a href="/studio" class="modern-btn">Open Studio</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="tool-page-hero">
+    <h1>Merge PDF Files</h1>
+    <p>Combine multiple PDFs into a single document</p>
+  </section>
+
+  <!-- Main Tool Area -->
+  <section class="tool-main">
+    <form action="/merge" method="POST" enctype="multipart/form-data">
+      <div class="tool-upload-box" onclick="document.getElementById('pdf-files').click()">
+        <i class="fas fa-file-pdf"></i>
+        <h3>Select PDF files</h3>
+        <p>Choose multiple PDFs to merge into one document</p>
+        <button type="button" class="modern-btn" onclick="event.stopPropagation(); document.getElementById('pdf-files').click()">
+          Select Files
+        </button>
+        <input type="file" id="pdf-files" name="pdfs" accept=".pdf" multiple class="tool-upload-input" required>
+      </div>
+      
+      <div style="text-align: center;">
+        <button type="submit" class="modern-btn" style="padding: 14px 40px; font-size: 16px;">
+          <i class="fas fa-compress" style="margin-right: 8px;"></i>
+          Merge PDFs
+        </button>
+      </div>
+    </form>
+
+    <p style="text-align: center; color: var(--text-light); margin-top: 20px; font-size: 14px;">
+      <i class="fas fa-lock" style="color: var(--primary)"></i>
+      Your files are processed securely and automatically deleted
+    </p>
+  </section>
+
+  <!-- Tool Info -->
+  <section class="tool-info-section">
+    <h2 class="modern-section-title">Why Use Our PDF Merger?</h2>
+    <div class="tool-info-grid">
+      <div class="tool-info-card">
+        <h3><i class="fas fa-bolt"></i> Fast Processing</h3>
+        <p>Merge multiple PDFs in seconds with our optimized algorithms. No waiting time.</p>
+      </div>
+      <div class="tool-info-card">
+        <h3><i class="fas fa-shield-alt"></i> Secure & Private</h3>
+        <p>Files are encrypted during transfer and automatically deleted after processing.</p>
+      </div>
+      <div class="tool-info-card">
+        <h3><i class="fas fa-check-circle"></i> Quality Maintained</h3>
+        <p>Original PDF quality is preserved. No compression or quality loss.</p>
+      </div>
+      <div class="tool-info-card">
+        <h3><i class="fas fa-infinity"></i> No Limits</h3>
+        <p>Merge as many PDFs as you need. No file size restrictions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How To Use -->
+  <section class="how-to-section">
+    <div class="how-to-content">
+      <h2 class="modern-section-title">How to Merge PDF Files</h2>
+      <div class="how-to-steps">
+        <div class="how-to-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Select PDF Files</h3>
+            <p>Click "Select Files" and choose all the PDFs you want to merge. You can select multiple files at once.</p>
+          </div>
+        </div>
+        <div class="how-to-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Arrange Order (Optional)</h3>
+            <p>If needed, drag and drop files to rearrange the order they'll appear in the final PDF.</p>
+          </div>
+        </div>
+        <div class="how-to-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Merge PDFs</h3>
+            <p>Click "Merge PDFs" and wait a few seconds while we combine your files.</p>
+          </div>
+        </div>
+        <div class="how-to-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Download Result</h3>
+            <p>Download your merged PDF file. All original files remain unchanged.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Tools -->
+  <section class="modern-tools-section" style="background: white;">
+    <h2 class="modern-section-title">Related PDF Tools</h2>
+    <p class="modern-section-subtitle">Other tools you might find useful</p>
+    
+    <div class="modern-tools-grid">
+      <a href="/splitpdf" class="modern-tool-card">
+        <div class="modern-tool-icon"><i class="fas fa-scissors"></i></div>
+        <h3 class="modern-tool-name">Split PDF</h3>
+        <p class="modern-tool-desc">Extract pages from PDFs</p>
+      </a>
+      <a href="/compress" class="modern-tool-card">
+        <div class="modern-tool-icon"><i class="fas fa-file-archive"></i></div>
+        <h3 class="modern-tool-name">Compress PDF</h3>
+        <p class="modern-tool-desc">Reduce file size</p>
+      </a>
+      <a href="/rotate-pdf" class="modern-tool-card">
+        <div class="modern-tool-icon"><i class="fas fa-redo"></i></div>
+        <h3 class="modern-tool-name">Rotate PDF</h3>
+        <p class="modern-tool-desc">Change page orientation</p>
+      </a>
+      <a href="/pdfeditor" class="modern-tool-card">
+        <div class="modern-tool-icon"><i class="fas fa-edit"></i></div>
+        <h3 class="modern-tool-name">Edit PDF</h3>
+        <p class="modern-tool-desc">Modify PDF content</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="modern-cta">
+    <h2>Need More PDF Tools?</h2>
+    <p>Explore our complete suite of 50+ professional PDF tools</p>
+    <a href="/tools" class="modern-btn-white">View All Tools</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="modern-footer">
+    <div class="modern-footer-content">
+      <div>
+        <div class="modern-footer-brand">
+          <img src="/images/mcpdf-pro-mark.svg" alt="McPDF Pro">
+          <span style="font-weight: 700; font-size: 18px;">McPDF Pro</span>
+        </div>
+        <p class="modern-footer-text">
+          Professional PDF tools by Mcaddy Tech Solutions.
+        </p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul class="modern-footer-links">
+          <li><a href="/tools">All Tools</a></li>
+          <li><a href="/pdfeditor">PDF Editor</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="modern-footer-links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <ul class="modern-footer-links">
+          <li><a href="/merge">Merge PDF</a></li>
+          <li><a href="/splitpdf">Split PDF</a></li>
+          <li><a href="/compress">Compress</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="modern-footer-bottom">
+      <p>&copy; 2024 McPDF Pro by Mcaddy Tech Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById('pdf-files');
+    const uploadBox = document.querySelector('.tool-upload-box');
+    
+    fileInput.addEventListener('change', function() {
+      if (this.files.length > 0) {
+        const fileCount = this.files.length;
+        uploadBox.querySelector('p').textContent = `${fileCount} file${fileCount > 1 ? 's' : ''} selected`;
+      }
+    });
+
+    // Drag and drop
+    uploadBox.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadBox.style.borderColor = 'var(--primary)';
+      uploadBox.style.background = 'var(--primary-light)';
+    });
+
+    uploadBox.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      uploadBox.style.borderColor = '';
+      uploadBox.style.background = '';
+    });
+
+    uploadBox.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadBox.style.borderColor = '';
+      uploadBox.style.background = '';
+      
+      if (e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;
+        const fileCount = e.dataTransfer.files.length;
+        uploadBox.querySelector('p').textContent = `${fileCount} file${fileCount > 1 ? 's' : ''} selected`;
+      }
+    });
+  </script>
+</body>
+</html>

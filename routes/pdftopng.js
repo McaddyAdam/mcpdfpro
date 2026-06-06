@@ -1,16 +1,32 @@
 const express = require('express');
 const multer = require('multer');
-const pdf2img = require('pdf-img-convert');
 const JSZip = require('jszip');
 const router = express.Router();
 
 const upload = multer({ storage: multer.memoryStorage() });
 
+function loadPdfImgConvert() {
+  try {
+    return require('pdf-img-convert');
+  } catch (err) {
+    console.error('Unable to load pdf-img-convert:', err.message);
+    return null;
+  }
+}
+
 router.get('/pdftopng', (req, res) => {
-  res.render('pdftopng', { title: 'Convert PDF to PNG' });
+  res.render('pdf-to-png', { title: 'Convert PDF to PNG' });
 });
 
 router.post('/png-convert', upload.single('file'), async (req, res) => {
+  const pdf2img = loadPdfImgConvert();
+  if (!pdf2img) {
+    return res.status(500).render('pdf-to-png', {
+      title: 'Convert PDF to PNG',
+      error: 'PDF to PNG conversion is unavailable because the required native converter is not installed.',
+    });
+  }
+
   if (!req.file || req.file.mimetype !== 'application/pdf') {
     res.status(400).send('Please upload a valid PDF file.');
     return;

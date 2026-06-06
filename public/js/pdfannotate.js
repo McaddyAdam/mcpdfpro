@@ -67,11 +67,14 @@ var PDFAnnotate = function(container_id, url, options = {}) {
 	        });
 			inst.fabricObjects.push(fabricObj);
 			if (typeof options.onPageUpdated == 'function') {
-				fabricObj.on('object:added', function() {
+				var notifyPageUpdated = function() {
 					var oldValue = Object.assign({}, inst.fabricObjectsData[index]);
 					inst.fabricObjectsData[index] = fabricObj.toJSON()
 					options.onPageUpdated(index + 1, oldValue, inst.fabricObjectsData[index]) 
-				})
+				};
+				fabricObj.on('object:added', notifyPageUpdated)
+				fabricObj.on('object:modified', notifyPageUpdated)
+				fabricObj.on('object:removed', notifyPageUpdated)
 			}
 	        fabricObj.setBackgroundImage(background, fabricObj.renderAll.bind(fabricObj));
 	        $(fabricObj.upperCanvasEl).click(function (event) {
@@ -283,8 +286,13 @@ PDFAnnotate.prototype.loadFromJSON = function(jsonData) {
 	var inst = this;
 	$.each(inst.fabricObjects, function (index, fabricObj) {
 		if (jsonData.length > index) {
+			var background = fabricObj.backgroundImage;
 			fabricObj.loadFromJSON(jsonData[index], function () {
+				if (background) {
+					fabricObj.setBackgroundImage(background, fabricObj.renderAll.bind(fabricObj));
+				}
 				inst.fabricObjectsData[index] = fabricObj.toJSON()
+				fabricObj.renderAll()
 			})
 		}
 	})

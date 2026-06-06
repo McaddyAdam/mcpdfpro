@@ -1,141 +1,107 @@
-<style>
-  .tool-icon {
-    width: 40px; height: 40px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .tool-icon svg { width: 22px; height: 22px; }
-  .ti-red    { background: #fff0f0; } .ti-red svg    { color: #e53e3e; }
-  .ti-blue   { background: #ebf4ff; } .ti-blue svg   { color: #3182ce; }
-  .ti-green  { background: #f0fff4; } .ti-green svg  { color: #38a169; }
-  .ti-purple { background: #faf5ff; } .ti-purple svg { color: #805ad5; }
-  .ti-orange { background: #fffaf0; } .ti-orange svg { color: #dd6b20; }
-  .ti-teal   { background: #e6fffa; } .ti-teal svg   { color: #319795; }
-  .ti-pink   { background: #fff5f7; } .ti-pink svg   { color: #d53f8c; }
-  .ti-indigo { background: #ebf4ff; } .ti-indigo svg { color: #4c51bf; }
-  .ti-yellow { background: #fffff0; } .ti-yellow svg { color: #d69e2e; }
-  .ti-gray   { background: #f7fafc; } .ti-gray svg   { color: #4a5568; }
-  .ti-cyan   { background: #e0f7fa; } .ti-cyan svg   { color: #00838f; }
-  .ti-rose   { background: #fff1f2; } .ti-rose svg   { color: #e11d48; }
-</style>
+<section class="mcpdf-section" id="tools">
+  <div class="mcpdf-container">
+    <div class="text-center mb-5">
+      <div class="mcpdf-kicker">All Tools</div>
+      <h2 class="mcpdf-heading">50+ Professional PDF Tools</h2>
+      <p class="mcpdf-copy mx-auto" style="max-width: 760px;">Everything you need to work with PDF documents</p>
+    </div>
 
-<section class="tool-section" id="tools">
-  <div class="text-center">
-    <p class="section-label">Tool Directory</p>
-    <h1 class="font-weight-bold mt-5 mb-3 pt-5 card-heading">One business-ready PDF workspace.</h1>
-    <p class="section-intro">McPDF Pro brings your most-used PDF actions into one place so you can move from raw document to final deliverable without losing time.</p>
-  </div>
-
-  <%
-    const corePdfTools = [
-      { href:'/pdfeditor',      color:'ti-blue',   title:'Edit PDF',         desc:'Edit PDF online without converting your document.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>' },
-      { href:'/',               color:'ti-red',    title:'Merge PDFs',       desc:'Combine multiple documents into a single PDF.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>' },
-      { href:'/splitpdf',       color:'ti-orange', title:'Split PDFs',       desc:'Split and extract PDF pages into multiple files.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>' },
-      { href:'/compress-pdf',   color:'ti-green',  title:'Compress PDF',     desc:'Easily compress large PDF files in just a few clicks.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>' },
-      { href:'/rotate-pdf',     color:'ti-purple', title:'Rotate PDFs',      desc:'Rotate one, several, or all pages of a PDF.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>' },
-      { href:'/add-page-number',color:'ti-teal',   title:'Add Page Numbers', desc:'Easily insert page numbers into your PDF online.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>' },
-      { href:'/delete',         color:'ti-rose',   title:'Delete Pages',     desc:'Remove PDF pages online and save result as new PDF.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>' },
-      { href:'/watermark-pdf',  color:'ti-indigo', title:'Add Watermark',    desc:'Add a watermark image or text to your PDF document.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
-    ];
-    const convertTools = [
-      { href:'/pdf-to-word',  color:'ti-blue',   title:'PDF to Word',       desc:'Transform PDF files into editable Word documents.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>' },
-      { href:'/pdf-to-excel', color:'ti-green',  title:'PDF to Excel',      desc:'Extract tables and rows into usable spreadsheets.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18M10 3v18M14 3v18M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6z"/>' },
-      { href:'/pdf-to-ppt',   color:'ti-orange', title:'PDF to PowerPoint', desc:'Rework slide content from PDF handouts quickly.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>' },
-      { href:'/pdf-to-jpg',   color:'ti-yellow', title:'PDF to JPG',        desc:'Export pages as crisp images for sharing and proofing.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
-      { href:'/pdf-to-png',   color:'ti-pink',   title:'PDF to PNG',        desc:'Create transparent-friendly page exports when needed.',
-        icon:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke-width="2" fill="none"/><circle cx="8.5" cy="8.5" r="1.5" stroke-width="2"/><polyline points="21 15 16 10 5 21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { href:'/pdf-to-json',  color:'ti-cyan',   title:'PDF to JSON',       desc:'Structure extracted content for downstream systems.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>' },
-      { href:'/pdf-to-tiff',  color:'ti-teal',   title:'PDF to TIFF',       desc:'Generate production-friendly multi-page image output.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>' },
-      { href:'/pdf-to-txt',   color:'ti-gray',   title:'PDF to Text',       desc:'Pull copy from PDFs for editing, archiving, or reuse.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>' },
-    ];
-    const createTools = [
-      { href:'/word-to-pdf',  color:'ti-blue',   title:'Word to PDF',   desc:'Publish Word files into a clean, portable PDF format.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>' },
-      { href:'/excel-to-pdf', color:'ti-green',  title:'Excel to PDF',  desc:'Transform editable Excel sheets into PDF with ease.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18M10 3v18M14 3v18M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6z"/>' },
-      { href:'/ppt-to-pdf',   color:'ti-orange', title:'PPT to PDF',    desc:'Transform editable PowerPoint files into PDF with ease.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>' },
-      { href:'/jpg-to-pdf',   color:'ti-yellow', title:'JPG to PDF',    desc:'Convert JPG images to PDF effortlessly.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
-      { href:'/png-to-pdf',   color:'ti-pink',   title:'PNG to PDF',    desc:'Convert PNG images to PDF quickly.',
-        icon:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke-width="2" fill="none"/><circle cx="8.5" cy="8.5" r="1.5" stroke-width="2"/><polyline points="21 15 16 10 5 21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { href:'/html-to-pdf',  color:'ti-cyan',   title:'HTML to PDF',   desc:'Convert HTML files or web pages to PDF documents.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>' },
-      { href:'/tiff-to-pdf',  color:'ti-teal',   title:'TIFF to PDF',   desc:'Convert TIFF images to PDF in seconds.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>' },
-      { href:'/txt-to-pdf',   color:'ti-gray',   title:'Text to PDF',   desc:'Convert plain text files to PDF in seconds.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>' },
-    ];
-    const securityTools = [
-      { href:'/esign-pdf',    color:'ti-indigo', title:'eSign PDF',     desc:'Sign PDF with an electronic signature securely.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>' },
-      { href:'/compress-pdf', color:'ti-green',  title:'Compress PDF',  desc:'Reduce PDF file size while maintaining quality.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>' },
-      { href:'/unlock-pdf',   color:'ti-yellow', title:'Unlock PDF',    desc:'Remove password, protection and permissions from your PDF.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>' },
-      { href:'/protect-pdf',  color:'ti-red',    title:'Protect PDF',   desc:'Add password, authentication and encrypt your PDF files.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>' },
-      { href:'/redact-pdf',   color:'ti-rose',   title:'Redact PDF',    desc:'Remove sensitive data from PDF securely.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>' },
-      { href:'/repair-pdf',   color:'ti-teal',   title:'Repair PDF',    desc:'Fix a corrupt or malformed PDF file.',
-        icon:'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>' },
-    ];
-
-    function renderCards(tools) {
-      tools.forEach(t => { %>
-        <div class="col-sm-4 mb-3">
-          <a href="<%= t.href %>" style="text-decoration:none;color:#000;">
-            <div class="card content-card">
-              <div class="card-body">
-                <div class="d-flex align-items-start">
-                  <div class="tool-icon <%= t.color %> mr-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><%- t.icon %></svg>
-                  </div>
-                  <div>
-                    <h5 class="card-title font-weight-bold mb-1"><%= t.title %> <i class="fa fa-chevron-right ml-1" style="font-size:11px;" aria-hidden="true"></i></h5>
-                    <p class="card-text" style="font-size:13px;"><%= t.desc %></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
+    <div class="mcpdf-tool-grid">
+      <a href="/merge" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-compress"></i></div>
+        <div>
+          <h4>Merge PDF</h4>
+          <p>Combine multiple PDFs into one</p>
         </div>
-      <% }); }
-  %>
+      </a>
 
-  <div class="container">
-    <h3 class="font-weight-bold mt-3 mb-3 card-heading">Core PDF Tools</h3>
-    <div class="row"><% renderCards(corePdfTools) %></div>
+      <a href="/splitpdf" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-scissors"></i></div>
+        <div>
+          <h4>Split PDF</h4>
+          <p>Extract pages from PDFs</p>
+        </div>
+      </a>
+
+      <a href="/pdfeditor" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-edit"></i></div>
+        <div>
+          <h4>Edit PDF</h4>
+          <p>Add text, images, shapes</p>
+        </div>
+      </a>
+
+      <a href="/rotate-pdf" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-redo"></i></div>
+        <div>
+          <h4>Rotate PDF</h4>
+          <p>Change page orientation</p>
+        </div>
+      </a>
+
+      <a href="/compress" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-file-archive"></i></div>
+        <div>
+          <h4>Compress PDF</h4>
+          <p>Reduce file size</p>
+        </div>
+      </a>
+
+      <a href="/delete" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-trash"></i></div>
+        <div>
+          <h4>Delete Pages</h4>
+          <p>Remove unwanted pages</p>
+        </div>
+      </a>
+
+      <a href="/watermark-pdf" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-copyright"></i></div>
+        <div>
+          <h4>Add Watermark</h4>
+          <p>Protect your documents</p>
+        </div>
+      </a>
+
+      <a href="/add-page-number" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-list-ol"></i></div>
+        <div>
+          <h4>Page Numbers</h4>
+          <p>Add page numbers</p>
+        </div>
+      </a>
+
+      <a href="/pdf-to-word" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-file-word"></i></div>
+        <div>
+          <h4>PDF to Word</h4>
+          <p>Convert to Word document</p>
+        </div>
+      </a>
+
+      <a href="/pdf-to-excel" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-file-excel"></i></div>
+        <div>
+          <h4>PDF to Excel</h4>
+          <p>Convert to spreadsheet</p>
+        </div>
+      </a>
+
+      <a href="/pdf-to-ppt" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-file-powerpoint"></i></div>
+        <div>
+          <h4>PDF to PPT</h4>
+          <p>Convert to presentation</p>
+        </div>
+      </a>
+
+      <a href="/pdf-to-jpg" class="mcpdf-tool-card">
+        <div class="mcpdf-tool-icon"><i class="fas fa-image"></i></div>
+        <div>
+          <h4>PDF to JPG</h4>
+          <p>Convert to images</p>
+        </div>
+      </a>
+    </div>
   </div>
-
-  <div class="container">
-    <h3 class="font-weight-bold mt-3 mb-3 card-heading">Convert And Export</h3>
-    <div class="row"><% renderCards(convertTools) %></div>
-  </div>
-
-  <div class="container">
-    <h3 class="font-weight-bold mt-3 mb-3 card-heading">Create And Deliver</h3>
-    <div class="row"><% renderCards(createTools) %></div>
-  </div>
-
-  <div class="container">
-    <h3 class="font-weight-bold mt-3 mb-3 card-heading">Security And Delivery Extras</h3>
-    <div class="row"><% renderCards(securityTools) %></div>
-  </div>
-
-  <br><br><br>
 </section>

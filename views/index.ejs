@@ -1,74 +1,393 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="McPDF Pro is a browser-based PDF editor and converter for editing, signing, merging, splitting, compressing, and converting documents online.">
+  <meta name="keywords" content="PDF editor, PDF converter, merge PDF, split PDF, sign PDF, PDF tools online">
+  <meta name="author" content="Mcaddy Tech Solutions">
+  <meta name="theme-color" content="#df3a32">
   <link rel="icon" href="/images/mcpdf-pro-mark.svg" type="image/svg+xml">
-  <title>McPDF Pro | Merge PDFs online</title>
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/blueimp-file-upload/10.7.0/css/jquery.fileupload.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-file-upload/10.7.0/js/jquery.fileupload.min.js"></script>
+  <link rel="apple-touch-icon" href="/images/mcpdf-pro-mark.svg">
+  <link rel="canonical" href="https://mcpdfpro.com/">
+  <title>McPDF Pro | PDF Editor, Converter, and Document Tools</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
-  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="/css/merger.css">
+  <link rel="stylesheet" href="/css/hero-styles.css">
+  <link rel="stylesheet" href="/css/tools-section.css">
+  <link rel="stylesheet" href="/css/site-redesign.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "McPDF Pro",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Browser-based PDF editor, converter, and document workflow toolkit.",
+    "url": "https://mcpdfpro.com",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
-
 <body>
   <%- include('includes/nav.ejs') %>
+  <link rel="stylesheet" href="/css/site-redesign.css">
 
-    <div class="container main-container" style="width: 90%;">
-      <div class="text-center mt-5 pt-4">
-        <p class="section-label">Mcaddy Tech Solutions</p>
+  <section class="mcpdf-home-hero" aria-label="McPDF Pro upload workspace">
+    <div class="mcpdf-container">
+      <div>
+        <div class="mcpdf-kicker">PDF editor and converter</div>
+        <h1 class="mcpdf-hero-title">McPDF Pro</h1>
+        <p class="mcpdf-hero-subtitle">Edit, convert, sign, merge, split, compress, protect, and export PDF files from one focused browser workspace built by Mcaddy Tech Solutions.</p>
+        <ul class="mcpdf-proof-list">
+          <li><i class="fa-solid fa-check"></i><span>Works on desktop, tablet, and mobile browsers</span></li>
+          <li><i class="fa-solid fa-check"></i><span>No installation or plugin required</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Built for quick document cleanup and business delivery</span></li>
+        </ul>
       </div>
-      <h1 class="text-center font-weight-bold heading-main">Merge PDFs with McPDF Pro</h1>
-      <h5 class="text-center mt-3 font-weight-bold heading-main">Bring multiple files together in one clean, professional document.</h5>
-      <p class="text-center hero-copy">McPDF Pro gives you a faster browser-based way to combine reports, packets, and client-ready PDFs without the clutter of generic tools.</p>
-      <div class="hero-pills">
-        <span class="pill">Browser-based</span>
-        <span class="pill">Business-ready</span>
-        <span class="pill">Navy McPDF Pro theme</span>
-      </div>
-      <div class="row justify-content-center mt-5">
-        <div class="col-md-10 text-center">
-          <form action="/merge" method="post" enctype="multipart/form-data" id="pdf-dropzone">
-            <div class="fallback">
-              <div class="custom-file-upload custom-file-upload-color-1" id="pdf-dropzone">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" fill="none" viewBox="0 0 24 24" stroke="rgba(255,255,255,0.9)" stroke-width="1.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-                </svg>
-                <label for="pdfs">Choose PDF Files</label>
-                
-                <input type="file" name="pdfs" id="pdfs" accept=".pdf" multiple required class="form-control-file">
-              </div>
-            </div>
-            
-            <input type="submit" value="Merge PDFs" class="btn-lg common-btn pl-5 pr-5 mb-5 mt-5">
-          </form>
-          <div class="container">
-            <div class="pdfhead mt-4 text-center mb-3"></div>
-            <ul id="pdf-list" class="list-group mb-4"></ul>
-            <div class="row">
-            </div>
+
+      <form class="mcpdf-upload-zone" method="POST" enctype="multipart/form-data" action="/studio">
+        <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+        <strong>Upload your PDF</strong>
+        <span>Open a file in the editor, then annotate, sign, or export it.</span>
+        <label class="mcpdf-upload-action" for="home-pdf-input">Choose PDF file</label>
+        <input id="home-pdf-input" name="pdf" type="file" accept=".pdf" required>
+        <button class="mcpdf-secondary-action mt-3" type="submit">Upload to edit</button>
+      </form>
+    </div>
+  </section>
+
+<section class="mcpdf-section" id="tools">
+  <div class="mcpdf-container">
+    <div class="text-center mb-5">
+      <div class="mcpdf-kicker">All Tools</div>
+      <h2 class="mcpdf-heading">Professional PDF Tools</h2>
+      <p class="mcpdf-copy mx-auto" style="max-width: 760px;">Everything you need to work with PDF documents</p>
+    </div>
+
+    <!-- PDF Converter -->
+    <div class="tool-category">
+      <h3 class="category-title"><i class="fas fa-exchange-alt"></i> PDF Converter</h3>
+
+      <h4 class="subcategory-title">Convert from PDF</h4>
+      <div class="mcpdf-tool-grid">
+        <a href="/studio?tool=pdf-to-word" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-word"></i></div>
+          <div>
+            <h4>PDF to Word</h4>
+            <p>Convert PDF to editable Word</p>
           </div>
-        </div>
+        </a>
+
+        <a href="/studio?tool=pdf-to-ppt" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-powerpoint"></i></div>
+          <div>
+            <h4>PDF to PPTX</h4>
+            <p>Convert PDF to PowerPoint</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=pdf-to-excel" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-excel"></i></div>
+          <div>
+            <h4>PDF to Excel</h4>
+            <p>Convert PDF to spreadsheet</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=pdf-to-jpg" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-image"></i></div>
+          <div>
+            <h4>PDF to JPG</h4>
+            <p>Convert PDF pages to images</p>
+          </div>
+        </a>
+
+        <a href="/studio?tool=pdf-to-png" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-image"></i></div>
+          <div>
+            <h4>PDF to PNG</h4>
+            <p>Convert PDF to PNG images</p>
+          </div>
+        </a>
+      </div>
+
+      <h4 class="subcategory-title">Convert to PDF</h4>
+      <div class="mcpdf-tool-grid">
+        <a href="/studio?tool=word-to-pdf" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-pdf"></i></div>
+          <div>
+            <h4>Word to PDF</h4>
+            <p>Convert Word to PDF format</p>
+          </div>
+        </a>
+
+        <a href="/studio?tool=ppt-to-pdf" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-pdf"></i></div>
+          <div>
+            <h4>PPTX to PDF</h4>
+            <p>Convert PowerPoint to PDF</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=excel-to-pdf" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-pdf"></i></div>
+          <div>
+            <h4>Excel to PDF</h4>
+            <p>Convert spreadsheet to PDF</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=jpg-to-pdf" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-pdf"></i></div>
+          <div>
+            <h4>JPG to PDF</h4>
+            <p>Convert images to PDF</p>
+          </div>
+        </a>
+
+        <a href="/studio?tool=png-to-pdf" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-pdf"></i></div>
+          <div>
+            <h4>PNG to PDF</h4>
+            <p>Convert PNG to PDF format</p>
+          </div>
+        </a>
       </div>
     </div>
-   
 
-    <%- include('includes/alltools.ejs') %>
+    <!-- PDF Editor -->
+    <div class="tool-category">
+      <h3 class="category-title"><i class="fas fa-edit"></i> PDF Editor</h3>
 
-      <%- include('includes/services.ejs') %>
+      <div class="mcpdf-tool-grid">
+        <a href="/studio?tool=edit" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-pen"></i></div>
+          <div>
+            <h4>Edit PDF</h4>
+            <p>Add text and annotations</p>
+          </div>
+        </a>
 
-        <%- include('includes/howto.ejs') %>
+        <a href="/studio?tool=sign" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-signature"></i></div>
+          <div>
+            <h4>Sign PDF</h4>
+            <p>Add electronic signature</p>
+          </div>
+        </a>
 
-          <%- include('includes/footer.ejs') %>
+        <a href="/studio?tool=rotate" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-redo"></i></div>
+          <div>
+            <h4>Rotate PDF</h4>
+            <p>Change page orientation</p>
+          </div>
+        </a>
 
+        <a href="/studio?tool=merge" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-compress"></i></div>
+          <div>
+            <h4>Merge PDF</h4>
+            <p>Combine multiple PDFs</p>
+          </div>
+        </a>
 
-            <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
-            <script src="/js/merge.js"></script>
+        <a href="/studio?tool=split" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-scissors"></i></div>
+          <div>
+            <h4>Split PDF</h4>
+            <p>Extract pages from PDF</p>
+          </div>
+        </a>
 
+        <a href="/studio?tool=crop" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-crop"></i></div>
+          <div>
+            <h4>Crop PDF</h4>
+            <p>Remove margins from pages</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=watermark" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-copyright"></i></div>
+          <div>
+            <h4>Add Watermark</h4>
+            <p>Protect your documents</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=add-image" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-image"></i></div>
+          <div>
+            <h4>Add Image to PDF</h4>
+            <p>Insert images into PDF</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=compress-image" class="mcpdf-tool-card" data-tier="business">
+          <div class="mcpdf-tool-icon"><i class="fas fa-compress-alt"></i></div>
+          <div>
+            <h4>Compress Image</h4>
+            <p>Reduce image file size</p>
+            <span class="tier-badge tier-business">BUSINESS</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=compress" class="mcpdf-tool-card" data-tier="pro">
+          <div class="mcpdf-tool-icon"><i class="fas fa-file-archive"></i></div>
+          <div>
+            <h4>Compress PDF</h4>
+            <p>Reduce PDF file size</p>
+            <span class="tier-badge tier-pro">PRO</span>
+          </div>
+        </a>
+
+        <a href="/studio?tool=delete" class="mcpdf-tool-card" data-tier="free">
+          <div class="mcpdf-tool-icon"><i class="fas fa-trash"></i></div>
+          <div>
+            <h4>Delete Pages</h4>
+            <p>Remove unwanted pages</p>
+          </div>
+        </a>
+
+        <a href="/studio?tool=ocr" class="mcpdf-tool-card" data-tier="business">
+          <div class="mcpdf-tool-icon"><i class="fas fa-text-width"></i></div>
+          <div>
+            <h4>OCR PDF</h4>
+            <p>Extract text from scanned PDFs</p>
+            <span class="tier-badge tier-business">BUSINESS</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="mcpdf-section mcpdf-section-alt" id="why">
+    <div class="mcpdf-container">
+      <div class="text-center mb-5">
+        <div class="mcpdf-kicker">Why McPDF Pro</div>
+        <h2 class="mcpdf-heading">A cleaner workspace for the PDF work you do every day.</h2>
+        <p class="mcpdf-copy mx-auto" style="max-width: 760px;">The site is organized around real document jobs: edit the file, convert it, prepare it for delivery, and protect it when it matters.</p>
+      </div>
+
+      <div class="mcpdf-feature-grid">
+        <article class="mcpdf-feature">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Fast file handling</h3>
+          <p>Move from upload to finished document with fewer screens and fewer decisions.</p>
+        </article>
+        <article class="mcpdf-feature">
+          <i class="fa-solid fa-layer-group"></i>
+          <h3>50+ tool workflow</h3>
+          <p>Edit pages, convert files, add signatures, compress PDFs, and prepare exports from one place.</p>
+        </article>
+        <article class="mcpdf-feature">
+          <i class="fa-solid fa-lock"></i>
+          <h3>Security-minded</h3>
+          <p>Use browser-based tools for sensitive files without sending your team into scattered utilities.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcpdf-section" id="proof">
+    <div class="mcpdf-container">
+      <div class="mcpdf-proof-grid">
+        <article class="mcpdf-proof">
+          <i class="fa-solid fa-display"></i>
+          <h3>Any device</h3>
+          <p>Open the same PDF toolkit from office desktops, laptops, tablets, and phones.</p>
+        </article>
+        <article class="mcpdf-proof">
+          <i class="fa-solid fa-file-shield"></i>
+          <h3>Professional output</h3>
+          <p>Prepare files for client packets, admin reports, contracts, and everyday operations.</p>
+        </article>
+        <article class="mcpdf-proof">
+          <i class="fa-solid fa-business-time"></i>
+          <h3>Business support</h3>
+          <p>Mcaddy Tech Solutions can help turn repeat document steps into a cleaner workflow.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcpdf-section mcpdf-section-alt" id="reviews">
+    <div class="mcpdf-container">
+      <div class="text-center mb-5">
+        <div class="mcpdf-kicker">User feedback</div>
+        <h2 class="mcpdf-heading">Built for practical document work.</h2>
+      </div>
+      <div class="mcpdf-review-grid">
+        <article class="mcpdf-review">
+          <small>Operations</small>
+          <p>"The merge and convert tools keep our weekly packets moving without extra desktop software."</p>
+          <strong>Jordan Miles</strong>
+        </article>
+        <article class="mcpdf-review">
+          <small>Client services</small>
+          <p>"The editor gives our team a direct way to mark up, sign, and fix PDFs before sending them out."</p>
+          <strong>Priya Shah</strong>
+        </article>
+        <article class="mcpdf-review">
+          <small>Administration</small>
+          <p>"It is simple enough for everyday work but polished enough for business documents."</p>
+          <strong>Marcus Lee</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcpdf-section" id="faq">
+    <div class="mcpdf-container">
+      <div class="text-center mb-5">
+        <div class="mcpdf-kicker">Questions</div>
+        <h2 class="mcpdf-heading">PDF work, without the usual friction.</h2>
+      </div>
+      <div class="mcpdf-faq-list">
+        <article class="mcpdf-faq-item">
+          <h3>Do I need to install anything?</h3>
+          <p>No. McPDF Pro runs in your browser, so you can open the site and start with a file upload.</p>
+        </article>
+        <article class="mcpdf-faq-item">
+          <h3>What can I do with one PDF?</h3>
+          <p>You can edit, annotate, sign, compress, rotate, watermark, protect, convert, or export it depending on the task.</p>
+        </article>
+        <article class="mcpdf-faq-item">
+          <h3>Can I use it for business workflows?</h3>
+          <p>Yes. The product is built for routine document cleanup, internal operations, and client-ready deliverables.</p>
+        </article>
+      </div>
+      <div class="text-center mt-4">
+        <a class="mcpdf-upload-action" href="/faq">View all questions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" aria-label="Start using McPDF Pro">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Start with one PDF.</h2>
+        <p>Upload a file, choose the right tool, and finish the document in your browser.</p>
+        <a href="/studio" class="btn-cta-large">Start Now</a>
+      </div>
+    </div>
+  </section>
+
+  <%- include('includes/footer.ejs') %>
 </body>
-
 </html>

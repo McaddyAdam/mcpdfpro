@@ -1,0 +1,263 @@
+:root {
+  --studio-border: #d8dee8;
+  --studio-bg: #f6f8fb;
+  --studio-panel: #ffffff;
+  --studio-text: #172033;
+  --studio-muted: #657184;
+  --studio-accent: #2563eb;
+  --studio-highlight: #facc15;
+}
+
+body {
+  background: var(--studio-bg);
+  color: var(--studio-text);
+}
+
+.studio-container {
+  padding: 16px;
+}
+
+.studio-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  min-height: calc(100vh - 96px);
+}
+
+.studio-sidebar,
+.studio-main {
+  min-height: 0;
+}
+
+.studio-sidebar {
+  border: 1px solid var(--studio-border);
+  background: var(--studio-panel);
+  padding: 12px;
+  overflow: auto;
+}
+
+.studio-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toolbar {
+  border: 1px solid var(--studio-border);
+  background: var(--studio-panel);
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.toolbar .btn {
+  min-height: 32px;
+}
+
+.toolbar input[type=file] {
+  display: none;
+}
+
+.page-input {
+  width: 70px;
+  margin-right: 6px;
+}
+
+.tool-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.text-controls {
+  display: none;
+}
+
+.text-controls select,
+.text-controls button {
+  height: 32px;
+}
+
+.text-controls button.active {
+  background: var(--studio-accent);
+  color: #fff;
+  border-color: var(--studio-accent);
+}
+
+.studio-tool {
+  width: 34px;
+}
+
+.color-input {
+  width: 34px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--studio-border);
+  background: #fff;
+}
+
+.line-width-input {
+  width: 96px;
+}
+
+.studio-status {
+  min-width: 116px;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.user-box {
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--studio-border);
+}
+
+.user-box h5 {
+  margin-bottom: 4px;
+}
+
+.user-box p {
+  margin-bottom: 10px;
+}
+
+.studio-tools .list-group-item {
+  border-color: var(--studio-border);
+}
+
+.panel-title {
+  color: var(--studio-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.thumbnail-list {
+  display: grid;
+  gap: 10px;
+}
+
+.thumbnail-item {
+  border: 2px solid transparent;
+  background: #f8fafc;
+  color: var(--studio-text);
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 8px;
+  text-align: center;
+  width: 100%;
+}
+
+.thumbnail-item.active {
+  border-color: var(--studio-accent);
+  background: #eff6ff;
+}
+
+.thumbnail-item canvas {
+  background: #fff;
+  border: 1px solid var(--studio-border);
+  max-width: 100%;
+}
+
+.thumbnail-label {
+  color: var(--studio-muted);
+  font-size: 0.8rem;
+}
+
+.viewer-container {
+  align-items: flex-start;
+  background: #e8edf5;
+  border: 1px solid var(--studio-border);
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 520px;
+  overflow: auto;
+  padding: 24px;
+  position: relative;
+}
+
+.canvas-stack {
+  display: none;
+  position: relative;
+}
+
+.canvas-stack.ready {
+  display: block;
+}
+
+#pdf-canvas,
+.annot-canvas {
+  display: block;
+}
+
+#pdf-canvas {
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(23, 32, 51, 0.16);
+}
+
+.annot-canvas {
+  cursor: crosshair;
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+
+.empty-state {
+  align-items: center;
+  color: var(--studio-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  min-height: 440px;
+}
+
+.empty-state i {
+  color: #ef4444;
+  font-size: 44px;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.tool-panel {
+  border: 1px solid var(--studio-border);
+  background: var(--studio-panel);
+  color: var(--studio-muted);
+  min-height: 48px;
+  padding: 12px;
+}
+
+@media (max-width: 991px) {
+  .studio-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-sidebar {
+    display: none;
+  }
+
+  .studio-sidebar.open {
+    display: block;
+  }
+}
+
+@media (max-width: 575px) {
+  .studio-container {
+    padding: 8px;
+  }
+
+  .viewer-container {
+    min-height: 420px;
+    padding: 12px;
+  }
+
+  .studio-status {
+    min-width: 0;
+    text-align: left;
+    width: 100%;
+  }
+}

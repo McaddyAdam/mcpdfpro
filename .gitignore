@@ -1,3 +1,5 @@
 # Node modules
 node_modules/
 data/contact-requests.json
+.env
+config/serviceAccountKey.json

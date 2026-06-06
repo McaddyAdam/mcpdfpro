@@ -4,7 +4,7 @@
 	<link rel="icon" href="/images/mcpdf-pro-mark.svg" type="image/svg+xml">
 	<title>McPDF Pro | Edit PDF online</title>
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prettify/r298/prettify.min.css">
 	<link rel="stylesheet" href="/css/pdfeditor.css">
 </head>
@@ -69,6 +69,12 @@
 	<div class="tool">
 		<button class="btn btn-light btn-sm" onclick="savePDF()"><i class="fa fa-save"></i> Save</button>
 	</div>
+	<div class="tool">
+		<button class="btn btn-outline-info btn-sm" onclick="saveAnnotationsNow(event)">Save annotations</button>
+	</div>
+	<div class="tool">
+		<span id="annotation-status" class="text-muted small"></span>
+	</div>
 </div>
 <div id="pdf-container"></div>
 
@@ -84,12 +90,94 @@
 <script src="/js/arrow.js"></script>
 <script src="/js/pdfannotate.js"></script>
 <script>
+	var fileHash = '<%= fileHash %>';
+	var originalName = <%- JSON.stringify(originalName || 'document.pdf').replace(/</g, '\\u003c') %>;
+	var annotationSaveTimer = null;
+	var annotationLoadComplete = false;
+	var annotationStatus = document.getElementById('annotation-status');
+
+	function setAnnotationStatus(message) {
+		if (annotationStatus) annotationStatus.textContent = message || '';
+	}
+
+	function getAnnotationPages() {
+		return pdf.fabricObjects.map(function (fabricObj) {
+			var pageData = fabricObj.toJSON();
+			delete pageData.background;
+			delete pageData.backgroundColor;
+			delete pageData.backgroundImage;
+			return pageData;
+		});
+	}
+
+	async function loadSavedAnnotations() {
+		if (!fileHash) return;
+
+		try {
+			setAnnotationStatus('Checking saved annotations...');
+			var response = await fetch('/editor/annotations/' + encodeURIComponent(fileHash));
+			var result = await response.json();
+
+			if (result.success && result.found && result.data && Array.isArray(result.data.pages)) {
+				pdf.loadFromJSON(result.data.pages);
+				setAnnotationStatus('Saved annotations loaded');
+			} else {
+				setAnnotationStatus('No saved annotations');
+			}
+		} catch (error) {
+			console.error(error);
+			setAnnotationStatus('Could not load saved annotations');
+		} finally {
+			annotationLoadComplete = true;
+			window.setTimeout(function () {
+				if (annotationStatus && annotationStatus.textContent !== 'Saving...') {
+					setAnnotationStatus('');
+				}
+			}, 2500);
+		}
+	}
+
+	async function persistAnnotations() {
+		if (!fileHash || !annotationLoadComplete) return;
+
+		try {
+			setAnnotationStatus('Saving...');
+			var response = await fetch('/editor/annotations/' + encodeURIComponent(fileHash), {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					filename: originalName,
+					pages: getAnnotationPages()
+				})
+			});
+			var result = await response.json();
+			setAnnotationStatus(result.success ? 'Annotations saved' : 'Save failed');
+		} catch (error) {
+			console.error(error);
+			setAnnotationStatus('Save failed');
+		}
+	}
+
+	function queueAnnotationSave() {
+		if (!annotationLoadComplete) return;
+		window.clearTimeout(annotationSaveTimer);
+		annotationSaveTimer = window.setTimeout(persistAnnotations, 700);
+	}
+
+	function saveAnnotationsNow(event) {
+		if (event) event.preventDefault();
+		window.clearTimeout(annotationSaveTimer);
+		persistAnnotations();
+	}
+
 	var pdf = new PDFAnnotate("pdf-container", `<%= dataUri %>`, {
   onPageUpdated(page, oldData, newData) {
     console.log(page, oldData, newData);
+    queueAnnotationSave();
   },
   ready() {
     console.log("Plugin initialized successfully");
+    loadSavedAnnotations();
   },
   scale: 1.5,
   pageImageCompression: "SLOW", // FAST, MEDIUM, SLOW(Helps to control the new PDF file size)

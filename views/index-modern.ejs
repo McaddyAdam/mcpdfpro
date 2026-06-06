@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="McPDF Pro - Professional PDF tools for editing, converting, merging, and managing your documents online">
+  <title>McPDF Pro | Professional PDF Tools by Mcaddy Tech Solutions</title>
+  <link rel="icon" href="/images/mcpdf-pro-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/modern-redesign.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="modern-header">
+    <nav class="modern-nav">
+      <a href="/" class="modern-logo">
+        <img src="/images/mcpdf-pro-mark.svg" alt="McPDF Pro">
+        <span class="modern-logo-text">McPDF Pro</span>
+      </a>
+      <div class="modern-nav-links">
+        <a href="/pricing" class="modern-nav-link">Pricing</a>
+        <a href="/contact" class="modern-nav-link">Contact</a>
+        <a href="/login" class="modern-btn">Sign In</a>
+        <a href="/studio" class="modern-btn">Open Studio</a>
+      </div>
+      <button class="modern-mobile-toggle" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="modern-hero">
+    <h1 class="modern-hero-title">All PDF Tools in One Place</h1>
+    <p class="modern-hero-subtitle">Edit, convert, merge, split, and manage your PDF documents online. Fast, secure, and completely free.</p>
+    
+    <form action="/editor" method="POST" enctype="multipart/form-data">
+      <div class="modern-upload-card" onclick="document.getElementById('pdf-file').click()">
+        <div class="modern-upload-icon">
+          <i class="fas fa-file-pdf"></i>
+        </div>
+        <h3 class="modern-upload-title">Select PDF files</h3>
+        <p class="modern-upload-text">or drop files here</p>
+        <button type="button" class="modern-upload-btn" onclick="event.stopPropagation(); document.getElementById('pdf-file').click()">
+          Choose PDF
+        </button>
+        <input type="file" id="pdf-file" name="pdf" accept=".pdf" class="modern-upload-input" required>
+      </div>
+    </form>
+
+    <p style="color: #999; font-size: 14px; margin-top: 20px;">
+      <i class="fas fa-lock" style="color: var(--primary)"></i>
+      Your files are processed securely and automatically deleted after processing
+    </p>
+  </section>
+
+  <!-- Popular Tools -->
+  <section class="modern-tools-section">
+    <h2 class="modern-section-title">Most Popular PDF Tools</h2>
+    <p class="modern-section-subtitle">Everything you need to work with PDFs efficiently</p>
+    
+    <div class="modern-tools-grid">
+      <a href="/merge" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-compress"></i>
+        </div>
+        <h3 class="modern-tool-name">Merge PDF</h3>
+        <p class="modern-tool-desc">Combine multiple PDFs into one</p>
+      </a>
+
+      <a href="/splitpdf" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-scissors"></i>
+        </div>
+        <h3 class="modern-tool-name">Split PDF</h3>
+        <p class="modern-tool-desc">Extract pages from your PDF</p>
+      </a>
+
+      <a href="/pdfeditor" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-edit"></i>
+        </div>
+        <h3 class="modern-tool-name">Edit PDF</h3>
+        <p class="modern-tool-desc">Add text, images, and shapes</p>
+      </a>
+
+      <a href="/rotate-pdf" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-redo"></i>
+        </div>
+        <h3 class="modern-tool-name">Rotate PDF</h3>
+        <p class="modern-tool-desc">Rotate pages to correct orientation</p>
+      </a>
+
+      <a href="/compress" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-file-archive"></i>
+        </div>
+        <h3 class="modern-tool-name">Compress PDF</h3>
+        <p class="modern-tool-desc">Reduce file size efficiently</p>
+      </a>
+
+      <a href="/delete" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-trash"></i>
+        </div>
+        <h3 class="modern-tool-name">Delete Pages</h3>
+        <p class="modern-tool-desc">Remove unwanted pages</p>
+      </a>
+
+      <a href="/watermark-pdf" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-copyright"></i>
+        </div>
+        <h3 class="modern-tool-name">Watermark</h3>
+        <p class="modern-tool-desc">Add watermark to your PDF</p>
+      </a>
+
+      <a href="/add-page-number" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-list-ol"></i>
+        </div>
+        <h3 class="modern-tool-name">Page Numbers</h3>
+        <p class="modern-tool-desc">Add page numbers to PDF</p>
+      </a>
+
+      <a href="/pdf-to-word" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-file-word"></i>
+        </div>
+        <h3 class="modern-tool-name">PDF to Word</h3>
+        <p class="modern-tool-desc">Convert PDF to Word document</p>
+      </a>
+
+      <a href="/pdf-to-excel" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-file-excel"></i>
+        </div>
+        <h3 class="modern-tool-name">PDF to Excel</h3>
+        <p class="modern-tool-desc">Convert PDF to Excel spreadsheet</p>
+      </a>
+
+      <a href="/pdf-to-jpg" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-image"></i>
+        </div>
+        <h3 class="modern-tool-name">PDF to JPG</h3>
+        <p class="modern-tool-desc">Convert PDF pages to images</p>
+      </a>
+
+      <a href="/word-to-pdf" class="modern-tool-card">
+        <div class="modern-tool-icon">
+          <i class="fas fa-file-pdf"></i>
+        </div>
+        <h3 class="modern-tool-name">Word to PDF</h3>
+        <p class="modern-tool-desc">Convert Word to PDF format</p>
+      </a>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+      <a href="/tools" class="modern-btn" style="padding: 14px 32px; font-size: 16px;">
+        View All 50+ Tools <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="modern-features">
+    <h2 class="modern-section-title">Why Choose McPDF Pro?</h2>
+    <p class="modern-section-subtitle">Professional PDF tools built for modern workflows</p>
+    
+    <div class="modern-features-grid">
+      <div class="modern-feature">
+        <div class="modern-feature-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h3 class="modern-feature-title">Lightning Fast</h3>
+        <p class="modern-feature-text">Process your PDFs in seconds with our optimized tools. No waiting, no delays.</p>
+      </div>
+
+      <div class="modern-feature">
+        <div class="modern-feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 class="modern-feature-title">100% Secure</h3>
+        <p class="modern-feature-text">Your files are encrypted and automatically deleted. We never store your documents.</p>
+      </div>
+
+      <div class="modern-feature">
+        <div class="modern-feature-icon">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <h3 class="modern-feature-title">Works Everywhere</h3>
+        <p class="modern-feature-text">Use on any device - desktop, tablet, or mobile. No installation needed.</p>
+      </div>
+
+      <div class="modern-feature">
+        <div class="modern-feature-icon">
+          <i class="fas fa-infinity"></i>
+        </div>
+        <h3 class="modern-feature-title">Unlimited Usage</h3>
+        <p class="modern-feature-text">Process as many PDFs as you need. No file size limits or usage restrictions.</p>
+      </div>
+
+      <div class="modern-feature">
+        <div class="modern-feature-icon">
+          <i class="fas fa-wrench"></i>
+        </div>
+        <h3 class="modern-feature-title">50+ Tools</h3>
+        <p class="modern-feature-text">Everything you need - edit, convert, compress, merge, split, and more.</p>
+      </div>
+
+      <div class="modern-feature">
+        <div class="modern-feature-icon">
+          <i class="fas fa-award"></i>
+        </div>
+        <h3 class="modern-feature-title">Professional Quality</h3>
+        <p class="modern-feature-text">Enterprise-grade results that maintain document quality and formatting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="modern-cta">
+    <h2>Ready to simplify your PDF workflow?</h2>
+    <p>Join thousands of professionals who trust McPDF Pro</p>
+    <a href="/tools" class="modern-btn-white">Get Started Free</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="modern-footer">
+    <div class="modern-footer-content">
+      <div>
+        <div class="modern-footer-brand">
+          <img src="/images/mcpdf-pro-mark.svg" alt="McPDF Pro">
+          <span style="font-weight: 700; font-size: 18px;">McPDF Pro</span>
+        </div>
+        <p class="modern-footer-text">
+          Professional PDF tools by Mcaddy Tech Solutions. Built for businesses and individuals who need reliable, fast, and secure document processing.
+        </p>
+      </div>
+
+      <div>
+        <h4>Product</h4>
+        <ul class="modern-footer-links">
+          <li><a href="/tools">All Tools</a></li>
+          <li><a href="/pdfeditor">PDF Editor</a></li>
+          <li><a href="/studio">Studio</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul class="modern-footer-links">
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Popular Tools</h4>
+        <ul class="modern-footer-links">
+          <li><a href="/merge">Merge PDF</a></li>
+          <li><a href="/splitpdf">Split PDF</a></li>
+          <li><a href="/pdf-to-word">PDF to Word</a></li>
+          <li><a href="/compress">Compress PDF</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modern-footer-bottom">
+      <p>&copy; 2024 McPDF Pro by Mcaddy Tech Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // File input handling
+    const fileInput = document.getElementById('pdf-file');
+    const uploadCard = document.querySelector('.modern-upload-card');
+    
+    fileInput.addEventListener('change', function() {
+      if (this.files.length > 0) {
+        this.closest('form').submit();
+      }
+    });
+
+    // Drag and drop
+    uploadCard.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadCard.style.borderColor = 'var(--primary)';
+      uploadCard.style.background = 'var(--primary-light)';
+    });
+
+    uploadCard.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      uploadCard.style.borderColor = '';
+      uploadCard.style.background = '';
+    });
+
+    uploadCard.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadCard.style.borderColor = '';
+      uploadCard.style.background = '';
+      
+      if (e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;
+        fileInput.closest('form').submit();
+      }
+    });
+  </script>
+</body>
+</html>

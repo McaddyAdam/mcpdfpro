@@ -19,7 +19,7 @@ const upload = multer({
 
 let pdfFiles = [];
 
-router.get('/', (req, res) => {
+router.get('/merge', (req, res) => {
   res.render('index', { pdfFiles });
 });
 

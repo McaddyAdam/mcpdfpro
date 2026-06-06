@@ -1,0 +1,116 @@
+/* Mobile Navigation Enhancement for modern-redesign.css */
+/* Add this to the end of modern-redesign.css or create as separate file */
+
+.modern-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* Mobile Navigation Overlay */
+.modern-nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modern-nav-overlay.active {
+  opacity: 1;
+}
+
+/* Mobile Menu Drawer */
+.modern-nav-drawer {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 300px;
+  height: 100vh;
+  background: white;
+  z-index: 1000;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease;
+  overflow-y: auto;
+}
+
+.modern-nav-drawer.active {
+  right: 0;
+}
+
+.modern-nav-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modern-nav-drawer-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.modern-nav-drawer-links {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 4px;
+}
+
+.modern-nav-drawer-link {
+  padding: 14px 16px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.modern-nav-drawer-link:hover {
+  background: var(--bg-alt);
+  color: var(--primary);
+}
+
+.modern-nav-drawer .modern-btn {
+  width: 100%;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+/* Show mobile elements on smaller screens */
+@media (max-width: 992px) {
+  .modern-nav-links {
+    display: none !important;
+  }
+  
+  .modern-mobile-toggle {
+    display: block;
+  }
+  
+  .modern-nav-overlay,
+  .modern-nav-drawer {
+    display: block;
+  }
+}
+
+/* Prevent body scroll when menu is open */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Add JavaScript to handle mobile menu */
